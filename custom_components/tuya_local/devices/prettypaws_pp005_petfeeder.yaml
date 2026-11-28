@@ -100,6 +100,7 @@ entities:
       - id: 102
         name: sensor
         type: string
+        optional: true
         mapping:
           - dps_val: full
             value: Full
