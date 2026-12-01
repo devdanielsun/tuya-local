@@ -114,7 +114,10 @@ jobs:
         if: steps.merge.outputs.conflict == 'false'
         run: |
           TAG="${{ steps.up.outputs.tag }}"
-          git push --force origin "sync/$TAG"
+          if ! git push --force origin "sync/$TAG" 2> err.txt; then
+            echo "::error title=Push failed::$(tr '\n' ' ' < err.txt)"
+            exit 1
+          fi
           RESULT="${{ steps.tests.outcome }}"
           {
             echo "Merges upstream release [\`$TAG\`](https://github.com/$UPSTREAM/releases/tag/$TAG) into \`main\`."
@@ -129,8 +132,11 @@ jobs:
           } > body.md
           URL=$(gh pr list --head "sync/$TAG" --state open --json url --jq '.[0].url')
           if [ -z "$URL" ]; then
-            URL=$(gh pr create --base main --head "sync/$TAG" \
-              --title "Sync upstream $TAG" --body-file body.md)
+            if ! URL=$(gh pr create --base main --head "sync/$TAG" \
+              --title "Sync upstream $TAG" --body-file body.md 2> err.txt); then
+              echo "::error title=PR creation failed::$(tr '\n' ' ' < err.txt)"
+              exit 1
+            fi
           else
             gh pr edit "$URL" --body-file body.md
           fi
