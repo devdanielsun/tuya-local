@@ -1,3 +1,49 @@
+## About this fork
+
+This is a personal fork of [make-all/tuya-local](https://github.com/make-all/tuya-local),
+maintained by [@devdanielsun](https://github.com/devdanielsun)
+([fork repository](https://github.com/devdanielsun/tuya-local),
+[releases](https://github.com/devdanielsun/tuya-local/releases),
+[issues](https://github.com/devdanielsun/tuya-local/issues)).
+
+It exists so that devices I own are supported without waiting for them to be
+accepted upstream. Everything else is identical to upstream.
+
+### How it stays in sync
+
+A [GitHub Actions workflow](.github/workflows/sync-upstream.yml) checks
+upstream for a new release every 6 hours. For each new release it:
+
+1. merges the upstream release tag into a `sync/<tag>` branch,
+2. runs the test suite and `yamllint`,
+3. opens a pull request and merges it if everything passes,
+4. publishes a release in this fork with the same tag, title and description
+   as the upstream release.
+
+If the merge conflicts or the checks fail, nothing is merged or released and an
+issue is opened instead.
+
+### Extra devices in this fork
+
+These are not (yet) in upstream:
+
+| Device | Config | Product id |
+| ------ | ------ | ---------- |
+| Pretty Paws PP005 Wifi Pet Feeder | [prettypaws_pp005_petfeeder.yaml](custom_components/tuya_local/devices/prettypaws_pp005_petfeeder.yaml) | `bf82be41d4458ac32bhidn`, `bfcda78fe4daaa2b542nyt` |
+| FlinQ Smart Outdoor String Light (extra product id on the existing config) | [flinq_smart_multicolor_light.yaml](custom_components/tuya_local/devices/flinq_smart_multicolor_light.yaml) | `bhnmkmvfqgx5jeze` |
+
+### Installing this fork with HACS
+
+1. Remove the original Tuya Local integration if it is installed.
+2. In HACS, open the menu → **Custom repositories**.
+3. Add `https://github.com/devdanielsun/tuya-local` with category **Integration**.
+4. Install **Tuya Local** and restart Home Assistant.
+
+The original README follows below; a copy of the pre-fork version is kept in
+[README.old.md](README.old.md).
+
+---
+
 ![logo](custom_components/tuya_local/brand/icon.svg) 
 
 Please report any [issues](https://github.com/make-all/tuya-local/issues) and feel free to raise [pull requests](https://github.com/make-all/tuya-local/pulls).
