@@ -12,6 +12,7 @@ on:
 
 env:
   UPSTREAM: make-all/tuya-local
+  GH_REPO: ${{ github.repository }}
   # SYNC_TOKEN (PAT with contents, pull-requests, issues, workflow scopes) is
   # needed only when upstream changes .github/workflows; otherwise the
   # built-in token is used.
