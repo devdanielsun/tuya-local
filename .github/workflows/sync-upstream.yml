@@ -58,6 +58,8 @@ jobs:
           TAG="${{ steps.up.outputs.tag }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # README.md carries the fork notice; keep ours on conflicts (see .gitattributes)
+          git config merge.ours.driver true
           git remote add upstream "https://github.com/$UPSTREAM.git"
           git fetch upstream "refs/tags/$TAG:refs/tags/upstream-$TAG"
           git checkout -b "sync/$TAG"
@@ -80,7 +82,9 @@ jobs:
             echo
             echo "Resolve locally: \`git fetch upstream --tags && git merge $TAG\`, push, then re-run the workflow."
           } > body.md
-          gh issue create --title "Upstream sync $TAG: merge conflicts" --body-file body.md
+          cat body.md
+          gh issue create --title "Upstream sync $TAG: merge conflicts" --body-file body.md \
+            || echo "::warning::Could not create an issue (enable Issues in repo settings)"
           exit 1
 
       - name: Set up Python
@@ -136,7 +140,8 @@ jobs:
         if: steps.tests.outcome == 'failure'
         run: |
           gh issue create --title "Upstream sync ${{ steps.up.outputs.tag }}: checks failed" \
-            --body "Tests or yamllint failed on the merge. See ${{ steps.pr.outputs.url }} and the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            --body "Tests or yamllint failed on the merge. See ${{ steps.pr.outputs.url }} and the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})." \
+            || echo "::warning::Could not create an issue (enable Issues in repo settings)"
           exit 1
 
       - name: Merge PR
