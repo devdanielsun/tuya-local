@@ -29,7 +29,7 @@ These are not (yet) in upstream:
 
 | Device | Config | Product id |
 | ------ | ------ | ---------- |
-| Pretty Paws PP005 Wifi Pet Feeder | [prettypaws_pp005_petfeeder.yaml](custom_components/tuya_local/devices/prettypaws_pp005_petfeeder.yaml) | `bf82be41d4458ac32bhidn`, `bfcda78fe4daaa2b542nyt` |
+| Pretty Paws PP005 Wifi Pet Feeder | [prettypaws_pp005_petfeeder.yaml](custom_components/tuya_local/devices/prettypaws_pp005_petfeeder.yaml) | `vglnuveujzyrpku9` |
 | FlinQ Smart Outdoor String Light (extra product id on the existing config) | [flinq_smart_multicolor_light.yaml](custom_components/tuya_local/devices/flinq_smart_multicolor_light.yaml) | `bhnmkmvfqgx5jeze` |
 
 ### Installing this fork with HACS

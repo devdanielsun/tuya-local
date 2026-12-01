@@ -1,9 +1,6 @@
 name: Pet feeder
 products:
-  - id: bf82be41d4458ac32bhidn
-    manufacturer: Pretty Paws
-    model: PP005 Wifi Pet Feeder
-  - id: bfcda78fe4daaa2b542nyt
+  - id: vglnuveujzyrpku9
     manufacturer: Pretty Paws
     model: PP005 Wifi Pet Feeder
 entities:
